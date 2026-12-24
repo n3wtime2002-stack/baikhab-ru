@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var METRIKA_ID = null; // Например: 98765432
+  var METRIKA_ID = 115576759;
   var fired = Object.create(null);
 
   function consentAllowsAnalytics() {
