@@ -39,14 +39,22 @@ html {
   color: var(--text);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   line-height: 1.6;
+}
+
+main {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 img,
@@ -452,6 +460,8 @@ textarea {
 .hero-backdrop {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
   overflow: hidden;
 }
@@ -459,6 +469,8 @@ textarea {
 .hero-slide {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0;
   transform: scale(1.04);
   transition: opacity 0.9s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -471,6 +483,7 @@ textarea {
 
 .hero-slide img {
   width: 100%;
+  min-width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 62% center;
@@ -613,9 +626,10 @@ textarea {
 
 .hero-dock__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   margin-bottom: 16px;
 }
 
@@ -734,6 +748,7 @@ textarea {
 .section {
   padding: clamp(68px, 8vw, 108px) 0;
   position: relative;
+  overflow-x: clip;
 }
 
 .section--alt {
@@ -1504,8 +1519,11 @@ textarea {
 
 .rule-card img {
   width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #0c0c0c;
+  display: block;
 }
 
 .rule-card__body {
@@ -2026,9 +2044,11 @@ textarea {
   .model-pills {
     grid-template-columns: 1fr;
   }
-  .gallery-strip,
-  .rules-grid {
+  .gallery-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rules-grid {
+    grid-template-columns: 1fr;
   }
   .steps-grid {
     grid-template-columns: 1fr;
